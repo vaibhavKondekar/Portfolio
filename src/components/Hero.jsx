@@ -335,35 +335,28 @@ const Hero = () => {
   const [displayedSkills, setDisplayedSkills] = useState([]);
 
   const skills = [
-    "C","C++","Java",
-    "React", "JavaScript", "Next.js",
-    "MongoDB", "Express",
-    "Firebase", "Git", "Docker"
+    "C++", "Java", "MERN Stack", "Docker", "Git", 
+    "MySQL", "MongoDB", "DSA", "OOP", "OS", "CN"
   ];
 
   const terminalLines = [
-    { prompt: "~/portfolio $", command: "echo 'Hello, World!'" },
-    { prompt: "~/portfolio $", command: "initialize skills --all" },
-    { prompt: "~/portfolio $", command: "display skills --format=tags" }
+    { prompt: "~/portfolio $", command: "whoami" },
+    { prompt: "~/portfolio $", command: "ls -la skills/" },
+    { prompt: "~/portfolio $", command: "cat skills/tech-stack.txt" }
   ];
 
 
 
   useEffect(() => {
-    if (currentLine < terminalLines.length) {
+    if (currentLine < 6) { // 6 total steps: 3 commands + 3 outputs
       const timer = setTimeout(() => {
         setCurrentLine(prev => prev + 1);
       }, 1000);
       return () => clearTimeout(timer);
-    } else if (displayedSkills.length < skills.length) {
-      const timer = setTimeout(() => {
-        setDisplayedSkills(prev => [...prev, skills[prev.length]]);
-      }, 100);
-      return () => clearTimeout(timer);
     } else {
       setIsTyping(false);
     }
-  }, [currentLine, displayedSkills.length, skills.length]);
+  }, [currentLine]);
 
   const scrollToNext = () => {
     const nextSection = document.getElementById('about');
@@ -392,7 +385,7 @@ const Hero = () => {
           </Title>
           
           <TypewriterText>
-            Software Devloper
+            Software Developer
           </TypewriterText>
 
           <Description
@@ -403,7 +396,7 @@ const Hero = () => {
             <p>
             Passionate about problem-solving and software development. 
             Skilled in C++, JavaScript, DSA, OOPS, and DBMS. 
-            Active in competitive programming with 300+ problems solved on LeetCode & GFG.
+            Active in competitive programming with 500+ problems solved on LeetCode & GFG.
             </p>
           </Description>
 
@@ -412,11 +405,19 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
           >
-            <Button $primary whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <FiExternalLink />
-              View My Work
-            </Button>
-            <Button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+            <Button 
+              $primary
+              onClick={() => {
+                const link = document.createElement('a');
+                link.href = '/Vaibhav_Kondekar_Resume.pdf';
+                link.download = 'Vaibhav_Kondekar_Resume.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+              }}
+              whileHover={{ scale: 1.02 }} 
+              whileTap={{ scale: 0.98 }}
+            >
               <FiDownload />
               Download CV
             </Button>
@@ -450,19 +451,16 @@ const Hero = () => {
             <TerminalDot $color="#27c93f" />
           </TerminalHeader>
           <TerminalBody>
-            <AnimatePresence>
-              {terminalLines.slice(0, currentLine + 1).map((line, index) => (
-                <TerminalLine
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Prompt>{line.prompt}</Prompt>
-                  <Command>{line.command}</Command>
-                </TerminalLine>
-              ))}
-            </AnimatePresence>
+            {currentLine >= 0 && (
+              <TerminalLine
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Prompt>{terminalLines[0].prompt}</Prompt>
+                <Command>{terminalLines[0].command}</Command>
+              </TerminalLine>
+            )}
 
             {currentLine >= 1 && (
               <Output
@@ -470,27 +468,49 @@ const Hero = () => {
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                Initializing skill set... Done ✓
+                vaibhav
               </Output>
             )}
 
             {currentLine >= 2 && (
+              <TerminalLine
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Prompt>{terminalLines[1].prompt}</Prompt>
+                <Command>{terminalLines[1].command}</Command>
+              </TerminalLine>
+            )}
+
+            {currentLine >= 3 && (
               <Output
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                {displayedSkills.map((skill, index) => (
-                  <SkillTag
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {skill}
-                  </SkillTag>
-                ))}
-                {isTyping && <Cursor />}
+                skills/tech-stack.txt
+              </Output>
+            )}
+
+            {currentLine >= 4 && (
+              <TerminalLine
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Prompt>{terminalLines[2].prompt}</Prompt>
+                <Command>{terminalLines[2].command}</Command>
+              </TerminalLine>
+            )}
+
+            {currentLine >= 5 && (
+              <Output
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              >
+                C++ Java MERN Stack Docker Git MySQL MongoDB DSA OOP OS CN
               </Output>
             )}
           </TerminalBody>

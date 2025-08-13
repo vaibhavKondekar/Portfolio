@@ -107,11 +107,6 @@ const SkillItem = styled(motion.div)`
     svg {
       color: ${({ theme }) => theme.secondary};
     }
-
-    .tooltip {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 `;
 
@@ -121,34 +116,7 @@ const SkillName = styled.span`
   text-align: center;
 `;
 
-const Tooltip = styled.div`
-  position: absolute;
-  top: -45px;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  background: ${({ theme }) => theme.surface};
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  color: ${({ theme }) => theme.text};
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  z-index: 10;
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 6px solid ${({ theme }) => theme.surface};
-  }
-`;
 
 const Skills = () => {
   const skillsData = [
@@ -275,9 +243,6 @@ const Skills = () => {
                   >
                     {skill.icon}
                     <SkillName>{skill.name}</SkillName>
-                    <Tooltip className="tooltip">
-                      {skill.level} Proficiency
-                    </Tooltip>
                   </SkillItem>
                 ))}
               </SkillsList>

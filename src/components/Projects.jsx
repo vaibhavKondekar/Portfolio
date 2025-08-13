@@ -117,25 +117,25 @@ const TechItem = styled.li`
 
 const projects = [
   {
-    title: "Quick Hire",
-    description: "An online interview shortlisting system powered by AI. The system conducts automated interviews and generates comprehensive reports for candidate evaluation and selection.",
-    tech: ["React", "Node.js", "MongoDB", "Gemini API"],
-    github: "https://github.com/yourusername/quick-hire",
-    live: "https://quick-hire-demo.com"
+    title: "QuickHire AI",
+    description: "A modern AI-powered technical interview platform for companies and students. Features AI-generated questions, real-time webcam analysis, and detailed candidate reports using Google Gemini API.",
+    tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "JWT"],
+    github: "https://github.com/vaibhavKondekar/QuickHire_AI",
+    live: null
   },
   {
-    title: "Code Hub",
-    description: "A real-time collaborative coding platform where users can create rooms and invite friends to join. Features synchronous coding with real-time collaboration and room management.",
-    tech: ["React", "Node.js", "Socket.io", "MongoDB"],
-    github: "https://github.com/yourusername/code-hub",
-    live: "https://code-hub-demo.com"
+    title: "CodeHub",
+    description: "A real-time collaborative coding platform with frontend and backend separation. Users can create coding rooms and collaborate in real-time with features like live code editing and room management.",
+    tech: ["React", "Node.js", "Socket.io", "MongoDB", "JavaScript", "CSS"],
+    github: "https://github.com/vaibhavKondekar/CodeHub",
+    live: null
   },
   {
-    title: "College Cart",
-    description: "An e-commerce platform specifically designed for students to buy and sell second-hand items within their college community. Features user authentication, product listings, and secure transactions.",
-    tech: ["React", "Node.js", "MongoDB","Express"],
-    github: "https://github.com/yourusername/college-cart",
-    live: "https://college-cart-demo.com"
+    title: "WCE Mart",
+    description: "An e-commerce platform designed for college communities to buy and sell second-hand items. Features user authentication, product management, and secure transactions within the college ecosystem.",
+    tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Authentication"],
+    github: "https://github.com/vaibhavKondekar/WCE_Mart",
+    live: null
   }
 ];
 
@@ -169,9 +169,11 @@ const Projects = () => {
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
                     <FiGithub />
                   </a>
-                  <a href={project.live} target="_blank" rel="noopener noreferrer">
-                    <FiExternalLink />
-                  </a>
+                  {project.live && (
+                    <a href={project.live} target="_blank" rel="noopener noreferrer">
+                      <FiExternalLink />
+                    </a>
+                  )}
                 </ProjectLinks>
               </ProjectHeader>
 
